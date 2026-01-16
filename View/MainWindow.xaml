@@ -1,0 +1,79 @@
+﻿<Window x:Class="TestTaskPKK.View.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TestTaskPKK.View"
+        mc:Ignorable="d"
+        Title="Подсчет документов" Height="600" Width="900">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+
+        <!-- Загрузка файлов -->
+        <GroupBox Header="Входные файлы" Grid.Row="0" Margin="0,0,0,10">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+
+                <TextBlock Text="Файл РКК:" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" Margin="5,0" IsReadOnly="True" Text="{Binding RkkFilePath}"/>
+                <Button Grid.Column="2" Content="Загрузить" Width="100" Margin="5,0" Command="{Binding LoadRkkCommand}"/>
+
+
+                <TextBlock Grid.Row="1" Text="Файл обращений:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Margin="5,0" IsReadOnly="True" Text="{Binding AppealFilePath}"/>
+                <Button Grid.Row="1" Grid.Column="2" Content="Загрузить" Width="100" Margin="5,0" Command="{Binding LoadAppealCommand}"/>
+            </Grid>
+        </GroupBox>
+
+
+        <!-- Сортировка -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Сортировка:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <ComboBox SelectedValue="{Binding SelectedSortMode}" SelectedValuePath="Content">
+                <ComboBoxItem Content="По фамилии ответственного"/>
+                <ComboBoxItem Content="По количеству РКК"/>
+                <ComboBoxItem Content="По количеству обращений"/>
+                <ComboBoxItem Content="По общему количеству документов"/>
+            </ComboBox>
+        </StackPanel>
+
+
+        <!-- Таблица -->
+        <DataGrid Grid.Row="2" ItemsSource="{Binding Statistics}" AutoGenerateColumns="False" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ответственный исполнитель" Binding="{Binding FullName}" Width="*"/>
+                <DataGridTextColumn Header="РКК" Binding="{Binding RkkCount}" Width="100"/>
+                <DataGridTextColumn Header="Обращения" Binding="{Binding AppealCount}" Width="120"/>
+                <DataGridTextColumn Header="Всего" Binding="{Binding Total}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+
+        <!-- Низ формы -->
+        <Grid Grid.Row="3" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+
+            <TextBlock Text="{Binding ExecutionTime, StringFormat=Время выполнения: {0} мс}" />
+            <Button Grid.Column="1" Content="Сохранить отчет" Width="150" Command="{Binding SaveReportCommand}"/>
+        </Grid>
+    </Grid>
+</Window>
