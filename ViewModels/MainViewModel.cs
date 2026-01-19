@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -158,15 +158,18 @@ namespace TestTask.ViewModels
 
                 "По количеству РКК" =>
                     Statistics.OrderByDescending(x => x.RkkCount)
-                              .ThenByDescending(x => x.AppealCount),
+                              .ThenByDescending(x => x.AppealCount)
+                              .ThenBy(x => x.LastName()),
 
                 "По количеству обращений" =>
                     Statistics.OrderByDescending(x => x.AppealCount)
-                              .ThenByDescending(x => x.RkkCount),
+                              .ThenByDescending(x => x.RkkCount)
+                              .ThenBy(x => x.LastName()),
 
                 "По общему количеству документов" =>
                     Statistics.OrderByDescending(x => x.Total)
-                              .ThenByDescending(x => x.RkkCount),
+                              .ThenByDescending(x => x.RkkCount)
+                              .ThenBy(x => x.LastName()),
 
                 _ => Statistics
             };
